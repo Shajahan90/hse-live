@@ -1,5 +1,5 @@
 // Offline support: app files load from cache when there is no signal. Data calls always go to the network.
-const CACHE = 'hse-live-v2';
+const CACHE = 'hse-live-v3';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/forms.js', 'js/dashboard.js', 'js/config.js', 'icon.svg', 'manifest.webmanifest', 'assets/neom-logo.png',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

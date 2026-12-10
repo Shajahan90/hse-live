@@ -241,8 +241,8 @@ async function draw(f, isLive = false) {
     <div><div class="hk">Open high-risk findings</div><div class="hv">${fmtN(k.openHigh.length)}</div><div class="hs">Risk rating 10 or more, not closed</div></div>
   </section>
 
-  <div class="section-title"><h2>Lagging indicators</h2><span class="muted small">NEOM OSH MS PRO-004 · rates per ${fmtN(CONFIG.RATE_BASIS)} person-hours</span></div>
-  <div class="kpis">
+  <div class="section-title" style="--sc:var(--series-7)"><h2>Lagging indicators</h2><span class="muted small">NEOM OSH MS PRO-004 · rates per ${fmtN(CONFIG.RATE_BASIS)} person-hours</span></div>
+  <div class="kpis lag">
     ${tile('Fatalities', fmtN(k.byClass['Fatality (Work Related)']), status(k.byClass['Fatality (Work Related)'], 0, true))}
     ${tile('Lost time injuries', fmtN(k.lti), `${fmtN(k.lwd)} lost workdays`)}
     ${tile('LTIFR', r2(k.ltifr), `Target ${T.LTIFR.toFixed(2)} · ${status(k.ltifr, T.LTIFR, true)}`)}
@@ -257,7 +257,10 @@ async function draw(f, isLive = false) {
     ${tile('Overdue actions', fmtN(k.overdue.length), 'Observations, incidents, notices')}
   </div>
 
-  <div class="section-title"><h2>Where to focus</h2><span class="muted small">Zones ranked by risk points from findings, incidents and overdue actions</span></div>
+  <div class="section-title" style="--sc:var(--series-1)"><h2>Performance meters</h2><span class="muted small">Needle shows the period value against green, amber and red target bands</span></div>
+  <div class="gauges" id="gauges"></div>
+
+  <div class="section-title" style="--sc:var(--series-2)"><h2>Where to focus</h2><span class="muted small">Zones ranked by risk points from findings, incidents and overdue actions</span></div>
   <div class="card map-card"><div class="map-head"><div><h3 style="margin:0">Project and zone map</h3><div class="muted small">Zones coloured by focus priority. Tap a project, zone or point for details.</div></div>
     <div class="legend" style="margin:0"><span><i class="dot" style="background:var(--critical)"></i>Focus now</span><span><i class="dot" style="background:var(--warning)"></i>Watch</span>
     <span><i class="dot" style="background:var(--good)"></i>Routine</span><span><i class="dot" style="background:#0d1016;outline:2px solid #fff"></i>Incident</span></div></div>
@@ -281,7 +284,15 @@ async function draw(f, isLive = false) {
       <div class="chart-wrap"><canvas id="c-con" aria-label="Contractor risk index chart"></canvas></div></div>
   </div>
 
-  <div class="section-title"><h2>Incidents and observations</h2></div>
+  <div class="section-title" style="--sc:var(--series-5)"><h2>Breakdown</h2><span class="muted small">Share of each type in the period</span></div>
+  <div class="donuts">
+    <div class="chart-card"><h3>Observation types</h3><div class="donut-wrap"><canvas id="d-obs" aria-label="Observation types donut"></canvas><div class="donut-center" id="dc-obs"></div></div><div class="dlegend" id="dl-obs"></div></div>
+    <div class="chart-card"><h3>Findings by risk band</h3><div class="donut-wrap"><canvas id="d-risk" aria-label="Risk band donut"></canvas><div class="donut-center" id="dc-risk"></div></div><div class="dlegend" id="dl-risk"></div></div>
+    <div class="chart-card"><h3>Incident types</h3><div class="donut-wrap"><canvas id="d-inc" aria-label="Incident types donut"></canvas><div class="donut-center" id="dc-inc"></div></div><div class="dlegend" id="dl-inc"></div></div>
+    <div class="chart-card"><h3>Permits by work type</h3><div class="donut-wrap"><canvas id="d-ptw" aria-label="Permits donut"></canvas><div class="donut-center" id="dc-ptw"></div></div><div class="dlegend" id="dl-ptw"></div></div>
+  </div>
+
+  <div class="section-title" style="--sc:var(--series-3)"><h2>Incidents and observations</h2></div>
   <div class="grid g2">
     <div class="chart-card"><h3>Incidents by NEOM classification</h3><div class="sub">PRO-003 classes in the period, most severe at top</div>
       <div class="chart-wrap tall"><canvas id="c-inc" aria-label="Incidents by classification chart"></canvas></div></div>
@@ -295,8 +306,8 @@ async function draw(f, isLive = false) {
       <div class="chart-wrap"><canvas id="c-mh" aria-label="Person-hours chart"></canvas></div></div>
   </div>
 
-  <div class="section-title"><h2>Leading indicators</h2></div>
-  <div class="kpis">
+  <div class="section-title" style="--sc:var(--series-3)"><h2>Leading indicators</h2></div>
+  <div class="kpis lead">
     ${tile('Observations', fmtN(k.obs.length), k.obsRate == null ? '' : `${k.obsRate.toFixed(1)} per 10,000 h`)}
     ${tile('Close-out on time', pct(k.closeout), `${fmtN(k.obsDue)} due · ${status(k.closeout, T.CLOSEOUT, false)}`)}
     ${tile('Toolbox talks', fmtN(k.tbtSessions), `${fmtN(k.tbtAttendees)} attendees`)}
@@ -317,14 +328,14 @@ async function draw(f, isLive = false) {
     <div class="chart-card"><h3>Live activity</h3><div class="sub">Latest entries from site, newest first</div><div class="feed" id="feed"></div></div>
   </div>
 
-  <div class="section-title"><h2>NEOM monthly statistics (PRO-004 FOR-001)</h2><button class="btn sm" id="xm">Download CSV</button></div>
+  <div class="section-title" style="--sc:var(--series-1)"><h2>NEOM monthly statistics (PRO-004 FOR-001)</h2><button class="btn sm" id="xm">Download CSV</button></div>
   <div class="card tbl-wrap" style="padding:0"><table class="tbl" id="mt"></table></div>
   <p class="muted small">Calculated from entries. Employees = average daily manpower including subcontractors. Lost workdays capped at 180 per case (PRO-003). Check against the signed contractor submission before sending to NEOM by the 5th.</p>
 
-  <div class="section-title"><h2>Overdue actions</h2><span class="muted small">${fmtN(k.overdue.length)} past due date</span></div>
+  <div class="section-title" style="--sc:var(--series-2)"><h2>Overdue actions</h2><span class="muted small">${fmtN(k.overdue.length)} past due date</span></div>
   <div class="card tbl-wrap" style="padding:0"><table class="tbl" id="ot"></table></div>
 
-  <div class="section-title"><h2>Incidents in the period</h2></div>
+  <div class="section-title" style="--sc:var(--series-7)"><h2>Incidents in the period</h2></div>
   <div class="card tbl-wrap" style="padding:0"><table class="tbl" id="it"></table></div>
   <div class="foot">${CONFIG.LOGO ? `<img src="${esc(CONFIG.LOGO)}" alt="">` : ''}<span>${esc(CONFIG.APP_NAME)} · aligned to the ${esc(CONFIG.CLIENT)} OSH Management System (PRO-003, PRO-004, PRO-005, PRO-033)</span></div>`;
   if (isLive) window.scrollTo(0, scrollY);
@@ -632,6 +643,9 @@ function drawCharts(k, f, zs, crow, monthly) {
       scales: { x: axis({ grid: { display: false }, ticks: { color: ink2, maxTicksLimit: 8 } }), y: axis({ beginAtZero: true, ticks: { color: ink2, precision: 0 } }) } }
   }));
 
+  drawGauges(k, surface, ink, ink2, grid, tooltip);
+  drawDonuts(k, S, surface, ink, tooltip);
+
   // 6. person-hours
   const mh = buckets();
   k.mp.forEach(r => { const key = bkey(r.date); if (mh.has(key)) mh.set(key, mh.get(key) + Number(r.manhours || 0)); });
@@ -641,4 +655,79 @@ function drawCharts(k, f, zs, crow, monthly) {
     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { ...tooltip, displayColors: false, callbacks: { title: btitle, label: i => `${fmtN(i.raw)} person-hours` } } },
       scales: { x: axis({ grid: { display: false }, ticks: { color: ink2, maxTicksLimit: 10 } }), y: axis({ beginAtZero: true, ticks: { color: ink2, padding: 6, callback: v => v >= 1000 ? fmtN(v / 1000) + 'k' : v } }) } }
   }));
+}
+
+// ---------------- gauge meters (half doughnut with needle) ----------------
+const needlePlugin = {
+  id: 'needle',
+  afterDatasetsDraw(c, args, o) {
+    const arc = c.getDatasetMeta(0).data[0]; if (!arc || o.frac == null) return;
+    const { ctx } = c, cx = arc.x, cy = arc.y, r = arc.outerRadius;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI * (1 + Math.max(0, Math.min(1, o.frac))));
+    ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(r * .9, 0); ctx.lineTo(0, 3.5); ctx.closePath(); ctx.fillStyle = o.color; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = o.color; ctx.fill();
+  }
+};
+function drawGauges(k, surface, ink, ink2, grid) {
+  const T = CONFIG.TARGETS, G = css('--good'), A = css('--warning'), R = css('--critical');
+  const lower = (name, v, t, unit = '') => { const max = Math.max(t * 2, (v || 0) * 1.1, 0.01); return { name, v, t, max, unit, lower: true,
+    bands: [[t, G], [Math.min(t * 1.5, max), A], [max, R]] }; };
+  const higher = (name, v, t) => ({ name, v, t, max: 100, unit: '%', lower: false,
+    bands: t >= 100 ? [[90, R], [99.5, A], [100, G]] : [[Math.max(0, t - 15), R], [t, A], [100, G]] });
+  const specs = [
+    lower('LTIFR', k.ltifr, T.LTIFR), lower('TRCF', k.trcf, T.TRCF), lower('LTISR', k.ltisr, T.LTISR),
+    higher('Close-out on time', k.closeout == null ? null : k.closeout * 100, T.CLOSEOUT * 100),
+    higher('High-risk permit cover', k.hrCoverage == null ? null : k.hrCoverage * 100, T.HIGH_RISK_COVERAGE * 100),
+    higher('Audit score', k.auditScore, T.AUDIT_SCORE)
+  ];
+  const el = document.getElementById('gauges');
+  el.innerHTML = specs.map((s, i) => {
+    const has = s.v != null && !isNaN(s.v);
+    const ok = has && (s.lower ? s.v <= s.t : s.v >= s.t);
+    const st = !has ? '<span class="status na"><i></i>No data</span>' : ok ? '<span class="status good"><i></i>On target</span>' : `<span class="status bad"><i></i>${s.lower ? 'Above' : 'Below'} target</span>`;
+    const val = !has ? '–' : s.unit === '%' ? Math.round(s.v) + '%' : s.v.toFixed(2);
+    return `<div class="gauge" title="${esc(s.name)}: ${val}, target ${s.lower ? '≤' : '≥'} ${s.unit === '%' ? Math.round(s.t) + '%' : s.t}">
+      <div class="gk">${esc(s.name)}</div><div class="gw"><canvas id="g${i}" aria-label="${esc(s.name)} gauge"></canvas></div>
+      <div class="gv">${val}</div><div class="gs">Target ${s.lower ? '≤' : '≥'} ${s.unit === '%' ? Math.round(s.t) + '%' : s.t} · ${st}</div></div>`;
+  }).join('');
+  specs.forEach((s, i) => {
+    const has = s.v != null && !isNaN(s.v);
+    let prev = 0; const widths = s.bands.map(([to]) => { const w = Math.max(0, to - prev); prev = to; return w; });
+    charts.push(new Chart(document.getElementById('g' + i), {
+      type: 'doughnut',
+      data: { datasets: [{ data: has ? widths : [1], backgroundColor: has ? s.bands.map(b => b[1]) : [grid], borderColor: surface, borderWidth: 2, borderRadius: 3 }] },
+      options: { maintainAspectRatio: false, rotation: -90, circumference: 180, cutout: '70%', events: [], animation: { duration: 500 },
+        layout: { padding: { bottom: 4 } }, plugins: { legend: { display: false }, tooltip: { enabled: false }, needle: { frac: has ? s.v / s.max : null, color: ink } } },
+      plugins: [needlePlugin]
+    }));
+  });
+}
+
+// ---------------- donut charts ----------------
+function drawDonuts(k, S, surface, ink, tooltip) {
+  const other = css('--text-2');
+  const donut = (id, items, centreLabel) => {
+    const rows = items.filter(x => x[1] > 0), total = rows.reduce((s, x) => s + x[1], 0);
+    document.getElementById('dc-' + id).innerHTML = `<div><b>${fmtN(total)}</b><span>${esc(centreLabel)}</span></div>`;
+    document.getElementById('dl-' + id).innerHTML = items.map(([n, v, c]) => `<div><i style="background:${c}"></i><span>${esc(n)}</span><b>${fmtN(v)}</b><span class="p">${total ? Math.round(v * 100 / total) : 0}%</span></div>`).join('');
+    charts.push(new Chart(document.getElementById('d-' + id), {
+      type: 'doughnut',
+      data: { labels: rows.map(x => x[0]), datasets: [{ data: rows.length ? rows.map(x => x[1]) : [1], backgroundColor: rows.length ? rows.map(x => x[2]) : [css('--grid')],
+        borderColor: surface, borderWidth: 2, hoverOffset: 6 }] },
+      options: { maintainAspectRatio: false, cutout: '66%', plugins: { legend: { display: false },
+        tooltip: { ...tooltip, enabled: rows.length > 0, callbacks: { label: i => ` ${fmtN(i.raw)} (${Math.round(i.raw * 100 / total)}%)` } } } }
+    }));
+  };
+  donut('obs', [['Unsafe act', k.obs.filter(r => r.obs_type === 'Unsafe act').length, S(1)], ['Unsafe condition', k.obs.filter(r => r.obs_type === 'Unsafe condition').length, S(2)],
+    ['Positive', k.obs.filter(r => r.obs_type === 'Positive').length, S(3)]], 'observations');
+  donut('risk', CONFIG.RISK_BANDS.map(b => [b.name, k.unsafe.filter(r => band(r.risk_score)?.key === b.key).length, css(BAND_COLOR[b.key])]), 'rated findings');
+  const grp = r => { const c = classOf(r.incident_class);
+    return c.injury ? 'Injuries' : /Near Miss|SDO|Dangerous/.test(r.incident_class) ? 'Near miss / SDO' : /Damage/.test(r.incident_class) ? 'Damage' : /Environ/.test(r.incident_class) ? 'Environmental' : 'Fire'; };
+  const gNames = [['Injuries', S(1)], ['Near miss / SDO', S(2)], ['Damage', S(3)], ['Environmental', S(7)], ['Fire', S(5)]];
+  donut('inc', gNames.map(([n, c]) => [n, k.inc.filter(r => grp(r) === n).length, c]), 'incidents');
+  const pt = {}; k.per.forEach(r => pt[r.work_type] = (pt[r.work_type] || 0) + 1);
+  const top = Object.entries(pt).sort((a, b) => b[1] - a[1]); const pc = [S(1), S(2), S(3), S(7)];
+  const items = top.slice(0, 4).map(([n, v], i) => [n, v, pc[i]]);
+  if (top.length > 4) items.push(['Other', top.slice(4).reduce((s, x) => s + x[1], 0), other]);
+  donut('ptw', items, 'permits');
 }

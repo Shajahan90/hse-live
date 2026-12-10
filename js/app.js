@@ -93,7 +93,7 @@ addEventListener('hashchange', route);
 // ---------- login ----------
 function loginHead() {
   return `<div class="login-head">${CONFIG.LOGO ? `<img src="${esc(CONFIG.LOGO)}" alt="${esc(CONFIG.CLIENT)} logo" class="login-logo">` : ''}
-    <div><h1>${esc(CONFIG.APP_NAME)}</h1><p class="muted">Site OSH data capture and live performance dashboard · aligned to the ${esc(CONFIG.CLIENT)} OSH Management System</p></div></div>`;
+    <div><h1>${esc(CONFIG.APP_NAME)}</h1><p class="tagline">${esc(CONFIG.TAGLINE || '')}</p><p class="muted">Site OSH data capture and live performance dashboard · aligned to the ${esc(CONFIG.CLIENT)} OSH Management System</p></div></div>`;
 }
 function viewLogin() {
   $('#tabs').hidden = true; $('#user-btn').hidden = true;
@@ -488,7 +488,7 @@ function viewSettings() {
 
 // ---------- start ----------
 (async function start() {
-  $('#brand-name').textContent = CONFIG.APP_NAME; document.title = CONFIG.APP_NAME;
+  $('#brand-name').textContent = CONFIG.APP_NAME; $('#brand-tag').textContent = CONFIG.TAGLINE || ''; document.title = CONFIG.APP_NAME;
   const lg = $('#brand-logo');
   if (CONFIG.LOGO) { lg.src = CONFIG.LOGO; lg.alt = `${CONFIG.CLIENT} logo`; lg.hidden = false; }
   if (db.mode === 'demo') { const b = $('#mode-badge'); b.hidden = false; b.textContent = 'DEMO'; }

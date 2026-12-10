@@ -1,11 +1,12 @@
-// ===== HSE Live settings =====
+// ===== OSH Performance Hub settings =====
 // Paste your Supabase project URL and anon (public) key here after setup (see README.md).
 // While both are empty the app runs in DEMO mode with sample data stored only in this browser.
 export const CONFIG = {
   SUPABASE_URL: '',
   SUPABASE_ANON_KEY: '',
 
-  APP_NAME: 'HSE Live',
+  APP_NAME: 'OSH Performance Hub',
+  TAGLINE: 'Project Safety Intelligence',
   COMPANY: 'Your Company',
   CLIENT: 'NEOM',
   LOGO: 'assets/neom-logo.png',   // set to '' to hide the client logo

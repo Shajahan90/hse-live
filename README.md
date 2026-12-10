@@ -1,6 +1,6 @@
-# HSE Live — setup guide
+# OSH Performance Hub — setup guide
 
-HSE Live is one web link that works on phones and computers:
+OSH Performance Hub is one web link that works on phones and computers:
 
 - **Safety officers** log observations (with photo, GPS and a 5 × 5 risk rating), incidents, daily person-hours, permits, toolbox talks and training, inspections and audits, enforcement notices, drills and meetings.
 - **Directors** open the same link and see a **live** dashboard: it updates the moment an officer submits, with date, project, zone and contractor filters.
@@ -20,7 +20,7 @@ Until step 2 is done the app runs in **DEMO mode** with sample data that stays o
 2. Click **New repository**. Name it, for example, `hse-live`. Choose **Public** (GitHub Pages is free for public repositories; the data is not in the repository, it stays in the database behind a login). Click **Create repository**.
 3. On the new repository page click **uploading an existing file**. Drag in **everything inside this `hse-app` folder** (index.html, css, js, supabase, icons, manifest, sw.js, README.md). Click **Commit changes**.
 4. Go to **Settings > Pages**. Under *Build and deployment* choose **Deploy from a branch**, branch **main**, folder **/ (root)**. Click **Save**.
-5. After 1–2 minutes the link appears at the top of that page, like `https://YOUR-NAME.github.io/hse-live/`. Open it: you should see HSE Live in DEMO mode.
+5. After 1–2 minutes the link appears at the top of that page, like `https://YOUR-NAME.github.io/hse-live/`. Open it: you should see OSH Performance Hub in DEMO mode.
 
 ## Step 2 — Create the central database on Supabase (about 15 minutes)
 

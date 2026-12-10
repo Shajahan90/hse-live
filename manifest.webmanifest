@@ -1,6 +1,6 @@
 {
-  "name": "HSE Live",
-  "short_name": "HSE Live",
+  "name": "OSH Performance Hub",
+  "short_name": "OSH Hub",
   "description": "Site OSH data capture and live director dashboard",
   "start_url": "./",
   "scope": "./",

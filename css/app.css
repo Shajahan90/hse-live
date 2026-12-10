@@ -330,3 +330,62 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 .matrix { grid-template-columns: 22px repeat(5, minmax(0, 1fr)); }
 .matrix .cell { min-width: 0; }
 .matrix-wrap > div { min-width: 0; }
+
+/* ===== colour layer ===== */
+:root { --spectrum: linear-gradient(90deg, #257de0, #00b894, #f2a600, #f47230, #ee7fac, #6a4ce2); }
+.topbar { border-bottom: 0; }
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--spectrum); }
+.brand-text b { font-size: 1.06rem; letter-spacing: .01em; }
+.brand-text span { color: #9fd0ff; }
+.login { border-top: 0; position: relative; overflow: hidden; }
+.login::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--spectrum); }
+.tagline { margin: 0 0 4px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent-ink); }
+
+.hero-band { background:
+  radial-gradient(60% 120% at 100% 0%, rgba(106, 76, 226, .45) 0%, rgba(106, 76, 226, 0) 60%),
+  radial-gradient(50% 110% at 0% 100%, rgba(0, 184, 148, .35) 0%, rgba(0, 184, 148, 0) 60%),
+  radial-gradient(40% 90% at 60% 120%, rgba(244, 114, 48, .30) 0%, rgba(244, 114, 48, 0) 60%),
+  linear-gradient(120deg, #0d1424, #172443);
+  border: 0; }
+.hero-band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--spectrum); }
+.hero-band .hk { color: #9fd0ff; }
+.hero-band > div:nth-child(3) .hk { color: #7be3c9; }
+.hero-band > div:nth-child(4) .hk { color: #ffd27a; }
+.hero-band > div:nth-child(5) .hk { color: #ffb08a; }
+
+.section-title h2::before { background: var(--sc, var(--accent)); width: 5px; height: 18px; }
+.kpis.lag .kpi { --c: var(--series-7); }
+.kpis.lead .kpi { --c: var(--series-3); }
+.kpi { position: relative; overflow: hidden; border-top: 0; }
+.kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c, var(--accent)); }
+.kpi .k { color: color-mix(in srgb, var(--c, var(--text-2)) 55%, var(--text-2)); }
+.chart-card { position: relative; overflow: hidden; }
+.chart-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cc, transparent); }
+.map-card::before { width: 0; }
+.mk { background: color-mix(in srgb, var(--c, var(--accent)) 22%, var(--surface)); border-color: color-mix(in srgb, var(--c, var(--accent)) 60%, transparent); }
+.tile { border-left: 4px solid var(--c); }
+.chips input:checked + span { background: linear-gradient(120deg, #172443, #2b3f73); border-color: #2b3f73; }
+.btn.primary { background: linear-gradient(120deg, #172443, #2b4a8a); border-color: #2b4a8a; }
+.focus .bar b { background: linear-gradient(90deg, #257de0, #6a4ce2); }
+
+/* gauges and donuts */
+.gauges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .gauges { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .gauges { grid-template-columns: repeat(6, 1fr); } }
+.gauge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 12px 10px; box-shadow: var(--shadow); text-align: center; min-width: 0; }
+.gauge .gk { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+.gauge .gw { position: relative; height: 112px; margin-top: 6px; }
+.gauge .gv { font-size: 1.45rem; font-weight: 800; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.gauge .gs { font-size: .72rem; color: var(--text-2); }
+.donuts { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 700px) { .donuts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .donuts { grid-template-columns: repeat(4, 1fr); } }
+.donut-wrap { position: relative; height: 180px; }
+.donut-center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; text-align: center; }
+.donut-center b { display: block; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.donut-center span { font-size: .7rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .05em; }
+.dlegend { display: grid; gap: 4px; margin-top: 10px; font-size: .8rem; }
+.dlegend div { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 8px; align-items: center; }
+.dlegend i { width: 10px; height: 10px; border-radius: 3px; }
+.dlegend b { font-variant-numeric: tabular-nums; }
+.dlegend .p { color: var(--text-2); font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
